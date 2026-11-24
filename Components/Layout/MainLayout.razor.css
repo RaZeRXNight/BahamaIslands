@@ -6,6 +6,8 @@
 
 main {
     flex: 1;
+    flex-direction: column;
+    gap: 5em;
 }
 
 .sidebar {

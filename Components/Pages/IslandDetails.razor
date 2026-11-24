@@ -1,0 +1,39 @@
+@page "/islands/{Slug}"
+@rendermode InteractiveServer
+
+<PageTitle>
+    @(_island?.Name ?? "Island Not Found")
+</PageTitle>
+
+
+<div class="container mt-5">
+    @if (_island == null)
+    {
+        <h2>Page Not Found</h2>
+        <p>The requested island was not found.</p>
+        <a href="/islands" class="btn btn-primary">Back To Islands</a>
+    }
+    else
+    {
+        <img src="@_island.Image" alt="@_island.Name" class="img-fluid rounded mb-4" style="width: auto; max-height: 25em; object-fit:cover">
+
+        <h1>@_island.Name</h1>
+        <p>@_island.Description</p>
+        <p>
+            <strong>Region: @_island.Region</strong>
+        </p>
+        <a href="/islands" class="btn btn-secondary">Back To Islands</a>
+    }
+</div>
+
+@code {
+    [Parameter] public string Slug { get; set; } = "";
+
+    private Island? _island;
+
+    protected override void OnParametersSet()
+    {
+        _island = IslandList.FeaturedIslands.Find(i => string.Equals(i.Slug, Slug, StringComparison.OrdinalIgnoreCase)) ?? null;
+    }
+
+}
