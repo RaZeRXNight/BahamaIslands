@@ -40,7 +40,7 @@
 
 @code
 {
-    private readonly List<Island> _featuredIslands = IslandList.FeaturedIslands.Slice(0, 2);
+    private readonly List<Island> _featuredIslands = IslandList.FeaturedIslands[..3];
 
     public static List<String> Facts =
     [
