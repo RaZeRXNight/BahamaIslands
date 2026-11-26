@@ -6,20 +6,20 @@
 <div>
     <div>
         <h1 class="text-center">Islands</h1>
-        
-        <div class="d-flex flex-row mb-4 gap-4 justify-content-around">
-        <label class="form-label" for="island">Name</label>
-        <input class="form-text" type="text"
-               placeholder="Search for island..."
-               @bind="_searchStr" @bind:event="oninput" name="island" id="island">
 
-        <label class="form-label" for="region">Select a Region</label>
-        <select class="form-select" @bind="_selectedRegion" name="region" id="region">
-            <option value="All">All</option>
-            <option value="Central Bahamas">Central Bahamas</option>
-            <option value="Southern Bahamas">Southern Bahamas</option>
-            <option value="Northern Bahamas">Northern Bahamas</option>
-        </select>
+        <div class="d-flex flex-row mb-4 gap-4 justify-content-around">
+            <label class="form-label" for="island">Name</label>
+            <input class="form-text" type="text"
+                   placeholder="Search for island..."
+                   @bind="_searchStr" @bind:event="oninput" name="island" id="island">
+
+            <label class="form-label" for="region">Select a Region</label>
+            <select class="form-select" @bind="_selectedRegion" name="region" id="region">
+                <option value="All">All</option>
+                <option value="Central Bahamas">Central Bahamas</option>
+                <option value="Southern Bahamas">Southern Bahamas</option>
+                <option value="Northern Bahamas">Northern Bahamas</option>
+            </select>
 
         </div>
     </div>
@@ -35,8 +35,7 @@
                             <div class="card-body">
                                 <h3>@island.Name</h3>
                                 <p>@island.Description</p>
-                                <button @onclick="() => _selectIsland(island)" class="btn btn-primary">Learn More</button>
-                                <a href="/islands/@island.Slug" class="btn btn-primary">Learn More (Link)</a>
+                                <a href="/islands/@island.Slug" class="btn btn-primary">Learn More</a>
                             </div>
                         </div>
                     </div>
@@ -44,21 +43,12 @@
         </div>
     </section>
 
-    @if (_selectedIsland != null)
-    {
-        <div class="alert alert-primary">
-            <p>@_selectedIsland.Name</p>
-            <p>@_selectedIsland.Description</p>
-            <button @onclick="_closeInfo">Close</button>
-        </div>
-    }
 </div>
 
 @code
 {
     private static readonly List<Island> FeaturedIslands = IslandList.FeaturedIslands;
     private static String _searchStr = "";
-    private static Island? _selectedIsland;
     private static String? _selectedRegion = "all";
 
     private static IEnumerable<Island> FilteredIslands => FeaturedIslands.Where(i => i.Name.ToLower().Contains(_searchStr.ToLower()));
@@ -70,15 +60,4 @@
             || i.Region.ToLower().Equals("all")
         ) || _selectedRegion.ToLower().Equals("all")
     );
-
-    private void _selectIsland(Island island)
-    {
-        _selectedIsland = island;
-    }
-
-    private void _closeInfo()
-    {
-        _selectedIsland = null;
-    }
-
 }

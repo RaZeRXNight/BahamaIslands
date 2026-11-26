@@ -20,23 +20,28 @@
 
         <h2>Details</h2>
         <p>@_island.Description</p>
-        <p><strong>Region: @_island.Region</strong></p>
+        <p>
+            <strong>Region: @_island.Region</strong>
+        </p>
+        <p>
+            <strong>Capital: @_island.Capital</strong>
+        </p>
 
-        
+
         <h2>Attractions</h2>
-            <ul>
-                @foreach (var attraction in _island.Attractions)
+        <ul>
+            @foreach (var attraction in _island.Attractions)
+            {
+                if (attraction.IsWhiteSpace())
                 {
-                    if (attraction.IsWhiteSpace())
-                    {
-                        continue;
-                    }
-
-                    <li>
-                    @attraction
-                    </li> 
+                    continue;
                 }
-            </ul>
+
+                <li>
+                    @attraction
+                </li>
+            }
+        </ul>
 
         <a href="/islands" class="btn btn-secondary">Back To Islands</a>
     }
