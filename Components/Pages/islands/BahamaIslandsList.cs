@@ -31,7 +31,7 @@ public static class IslandList {
             name: "Berry Islands",
             description: "Secluded cluster of cays prized for deep-sea fishing and quiet beaches.",
             region: "Northern Bahamas",
-            attractions: ["Great Harbour Cay", "Chub Cay"],
+            attractions: ["Great Harbour Cay Beaches", "Chub Cay Wall", "Hoffman Cay Blue Hole"],
             capital: "Bullock's harbour"
 
         ),
@@ -55,7 +55,7 @@ public static class IslandList {
             name: "Crooked Island",
             description: "Unspoiled southern island with historic ruins and secluded bonefishing flats.",
             region: "Southern Bahamas",
-            attractions: ["Bird Rock Lighthouse", "Marine Farm Fortress"],
+            attractions: ["Bird Rock Lighthouse", "Marine Farm Fortress", "Pittstown Point"],
             capital: "Colonel Hill"
 
         ),
@@ -71,7 +71,7 @@ public static class IslandList {
             name: "Exuma",
             description: "Famous for its sapphire waters, 365 cays, and swimming pigs.",
             region: "Southern Bahamas",
-            attractions: ["Pig Beach (Big Major Cay)", "Exuma Cays Land and Sea Park", "Thunderball Grotto"],
+            attractions: ["Pig Beach (Big Major Cay)", "Exuma Cays Land and Sea Park", "Thunderball Grotto", "Stocking Island Monument"],
             capital: "George Town"
 
         ),
@@ -87,7 +87,7 @@ public static class IslandList {
             name: "Inagua",
             description: "Eco-tourism haven home to the world's largest West Indian flamingo colony.",
             region: "Southern Bahamas",
-            attractions: ["Inagua National Park", "Matthew Town Lighthouse"],
+            attractions: ["Inagua National Park", "Matthew Town Lighthouse", "Union Creek Reserve"],
             capital: "Matthew Town"
 
         ),
@@ -95,7 +95,7 @@ public static class IslandList {
             name: "Long Island",
             description: "Dramatic coastal cliffs, tranquil bays, and the world's deepest blue hole.",
             region: "Southern Bahamas",
-            attractions: ["Dean's Blue Hole", "Hamilton's Cave"],
+            attractions: ["Dean's Blue Hole", "Hamilton's Cave", "Erna's Nature Pool"],
             capital: "Clarence town"
 
         ),
@@ -103,7 +103,7 @@ public static class IslandList {
             name: "Mayaguana",
             description: "Least developed inhabited island, offering isolated beaches, pristine reefs, and rare wildlife.",
             region: "Southern Bahamas",
-            attractions: ["Booby Cay", "Abraham's Bay"],
+            attractions: ["Booby Cay", "Abraham's Bay", "Horse Pond Beach"],
             capital: "Abraham's Bay"
 
         ),
@@ -119,7 +119,7 @@ public static class IslandList {
             name: "Ragged Island",
             description: "A remote, quiet, and hilly island.",
             region: "Southern Bahamas",
-            attractions: ["Duncan Town", "Jumentos Cays"],
+            attractions: ["Duncan Town", "Jumentos Cays", "Hog Cay"],
             capital: "Duncan Town"
 
         ),
@@ -127,7 +127,7 @@ public static class IslandList {
             name: "Rum Cay",
             description: "Quiet diver's retreat with historic shipwrecks and untouched coral reefs.",
             region: "Central Bahamas",
-            attractions: ["HMS Conqueror Wreck", "Sumner Point"],
+            attractions: ["HMS Conqueror Wreck", "Sumner Point", "Port Nelson"],
             capital: "Port Nelson"
 
         ),
@@ -135,7 +135,7 @@ public static class IslandList {
             name: "San Salvador",
             description: "Historic island known for world-class wall diving and pristine reefs.",
             region: "Central Bahamas",
-            attractions: ["Columbus Monument", "Dixon Hill Lighthouse"],
+            attractions: ["Columbus Monument", "Dixon Hill Lighthouse", "Walting's Castle"],
             capital: "Cockburn town"
 
         )
