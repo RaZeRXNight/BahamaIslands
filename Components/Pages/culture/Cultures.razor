@@ -1,0 +1,37 @@
+@using System.Linq;
+
+@page "/Culture"
+
+<PageTitle>Culture</PageTitle>
+
+<h1 class="text-center">Culture</h1>
+
+
+<div>
+    <section>
+        <div class="row">
+            @foreach (var cultureType in Featuredcultures.Select(i => i.Type).ToHashSet())
+            {
+                <h2>@cultureType</h2>
+                @foreach (var culture in Featuredcultures.Where(i => i.Type == cultureType))
+                {
+                    <div class="col-3 gap-4 mb-4">
+                        <div class="card h-100">
+                            <img src="@culture.Image" style="width: auto; height: 16em" class=" card-top" alt="@culture.Name">
+                            <div class="card-body">
+                                <h3>@culture.Name</h3>
+                                <p>@culture.Description</p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    </section>
+
+</div>
+
+@code
+{
+    private static readonly List<Culture> Featuredcultures = CultureList.FeaturedCultureItems;
+}
