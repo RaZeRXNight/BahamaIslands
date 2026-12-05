@@ -5,23 +5,26 @@
 <h1>Contact</h1>
 
 <p>
-    <form class="d-flex flex-column" action="" method="post">
-        <fieldset class="flex-column d-flex">
-            <legend>Personal Information</legend>
+    <form class="form-light d-flex flex-column gap-4" action="" method="post">
+        <legend class="form-label" >Personal Information</legend>
 
-            <label for="fullname">Full Name: </label>
-            <input id="fullname" name="fullname" type="text">
+        <div class="card p-3 gap-4 form-group flex-column d-flex">
+            <div>
+                <label class="form-label" for="fullname">Full Name: </label>
+                <input class="form-control form-text"  id="fullname" name="fullname" type="text" placeholder="Full Name">
+            </div>
 
-            <label for="email">Email: </label>
-            <input id="email" name="email" type="email">
+            <div>
+                <label class="form-label"  for="email">Email: </label>
+                <input class="form-control form-text"  id="email" name="email" type="email" placeholder="someone@gmail.com">
+            </div>
 
-        </fieldset>
+            <div>
+                <label class="form-label" for="message" >Message: </label>
+                <textarea class="form-control form-text"  name="message" id="message"></textarea>
+            </div>
 
-        <fieldset class="flex-column d-flex">
-            <legend>Message</legend>
-            <textarea name="Message" id="Message"></textarea>
-        </fieldset>
-        
-        <button disabled class="" type="submit">Submit Form</button>
+            <button disabled class="btn btn-light" type="submit">Submit Form</button>
+        </div>
     </form>
 </p>

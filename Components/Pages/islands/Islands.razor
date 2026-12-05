@@ -4,38 +4,39 @@
 <PageTitle>Islands</PageTitle>
 
 <div>
-    <div>
-        <h1 class="text-center">Islands</h1>
+    <h1 class="text-center">Islands</h1>
 
-        <div class="d-flex flex-row mb-4 gap-4 justify-content-around">
+    <form class="d-flex row card p-3 gap-4 mb-4 justify-content-center">
+        <div class="form-group">
             <label class="form-label" for="island">Name</label>
-            <input class="form-text" type="text"
-                   placeholder="Search for island..."
-                   @bind="_searchStr" @bind:event="oninput" name="island" id="island">
+            <input class="form-control form-text" type="text"
+                    placeholder="Search for island..."
+                    @bind="_searchStr" @bind:event="oninput" name="island" id="island">
+        </div>
 
+        <div class="form-group">
             <label class="form-label" for="region">Select a Region</label>
-            <select class="form-select" @bind="_selectedRegion" name="region" id="region">
-                <option value="All">All</option>
+            <select class="form-control form-select" @bind="_selectedRegion" name="region" id="region">
+                <option selected value="All">All</option>
                 <option value="Central Bahamas">Central Bahamas</option>
                 <option value="Southern Bahamas">Southern Bahamas</option>
                 <option value="Northern Bahamas">Northern Bahamas</option>
             </select>
-
         </div>
-    </div>
+    </form>
 
     <section>
         <div class="row">
             @foreach (var island in PostRegionFilter)
                 if (island.Name.ToLower().Contains(_searchStr.ToLower()))
                 {
-                    <div class="col-3 gap-4 mb-4">
-                        <div class="card h-100">
+                    <div class="col-4 col-sm-12 col-md-6 gap-4 mb-4">
+                        <div class="card card-light h-100">
                             <img src="@island.Image" style="width: auto; height: 16em" class=" card-top" alt="@island.Name">
                             <div class="card-body">
                                 <h3>@island.Name</h3>
                                 <p>@island.Description</p>
-                                <a href="/islands/@island.Slug" class="btn btn-primary">Learn More</a>
+                                <a href="/islands/@island.Slug" class="btn btn-light">Learn More</a>
                             </div>
                         </div>
                     </div>

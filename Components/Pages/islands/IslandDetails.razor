@@ -6,44 +6,52 @@
 </PageTitle>
 
 
-<div class="container mt-5">
+<div class="container d-flex row justify-content-center mt-5 gap-2">
     @if (_island == null)
     {
         <h2>Page Not Found</h2>
         <p>The requested island was not found.</p>
-        <a href="/islands" class="btn btn-primary">Back To Islands</a>
+        <a href="/islands" class="btn btn-outline-light">Back To Islands</a>
     }
     else
     {
-        <h1>@_island.Name</h1>
-        <img src="@_island.Image" alt="@_island.Name" class="img-fluid rounded mb-4" style="width: auto; max-height: 25em; object-fit:cover">
+        <div class="d-flex row mb-2 justify-content-center">
+            <div class="d-flex col justify-content-between mb-2">
+                <h1>@_island.Name</h1>
+                <a href="/islands" class="btn btn-outline-light p-3">Back To Islands</a>
+            </div>
+            <img src="@_island.Image" alt="@_island.Name" class="img-fluid w-auto rounded mb-4" style="max-height: 25em; object-fit:cover">
+        </div>
 
-        <h2>Details</h2>
-        <p>@_island.Description</p>
-        <p>
-            <strong>Region: @_island.Region</strong>
-        </p>
-        <p>
-            <strong>Capital: @_island.Capital</strong>
-        </p>
+        <div class="card gap-2 p-2">
+            <h2>Details</h2>
+            <p>@_island.Description</p>
+            <p>
+                <strong>Region: @_island.Region</strong>
+            </p>
+            <p>
+                <strong>Capital: @_island.Capital</strong>
+            </p>
+        </div>
 
 
-        <h2>Attractions</h2>
-        <ul>
-            @foreach (var attraction in _island.Attractions)
-            {
-                if (attraction.IsWhiteSpace())
+        <div class="card gap-2 p-2">
+            <h2>Attractions</h2>
+            <ul class="list-group list-group-flush">
+                @foreach (var attraction in _island.Attractions)
                 {
-                    continue;
+                    if (attraction.IsWhiteSpace())
+                    {
+                        continue;
+                    }
+
+                    <li class="list-group-item">
+                        @attraction
+                    </li>
                 }
+            </ul>
+        </div>
 
-                <li>
-                    @attraction
-                </li>
-            }
-        </ul>
-
-        <a href="/islands" class="btn btn-secondary">Back To Islands</a>
     }
 </div>
 
