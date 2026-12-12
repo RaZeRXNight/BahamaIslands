@@ -15,42 +15,35 @@
     }
     else
     {
-        <div class="d-flex row mb-2 justify-content-center">
+        <div class="mb-2 justify-content-center">
             <div class="d-flex col justify-content-between mb-2">
                 <h1>@_island.Name</h1>
                 <a href="/islands" class="btn btn-outline-light p-3">Back To Islands</a>
             </div>
-            <img src="@_island.Image" alt="@_island.Name" class="img-fluid w-auto rounded mb-4" style="max-height: 25em; object-fit:cover">
         </div>
 
-        <div class="card gap-2 p-2">
-            <h2>Details</h2>
-            <p>@_island.Description</p>
-            <p>
-                <strong>Region: @_island.Region</strong>
-            </p>
-            <p>
-                <strong>Capital: @_island.Capital</strong>
-            </p>
+        <div class="d-flex col justify-content-between gap-4">
+            <div class="d-flex row gap-1">
+                <div class="card gap-2 p-2 flex-grow-1">
+                    <h2>Details</h2>
+                    <p>@_island.Description</p>
+                    <p> <strong>Region: @_island.Region</strong> </p>
+                    <p> <strong>Capital: @_island.Capital</strong> </p>
+
+                    <h2>Attractions</h2>
+                    <ul class="list-group list-group-flush">
+                        @foreach (var attraction in _island.Attractions)
+                        {
+                            if (attraction.IsWhiteSpace()) { continue; }
+                            <li class="list-group-item"> @attraction </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+            <img src="@_island.Image" alt="@_island.Name" class="img-fluid w-auto h-100 rounded mb-4 text" style="max-height: 25em; object-fit:cover">
         </div>
 
 
-        <div class="card gap-2 p-2">
-            <h2>Attractions</h2>
-            <ul class="list-group list-group-flush">
-                @foreach (var attraction in _island.Attractions)
-                {
-                    if (attraction.IsWhiteSpace())
-                    {
-                        continue;
-                    }
-
-                    <li class="list-group-item">
-                        @attraction
-                    </li>
-                }
-            </ul>
-        </div>
 
     }
 </div>
