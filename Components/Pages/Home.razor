@@ -8,7 +8,7 @@
         <h1>Welcome to The Bahamas</h1>
         <p>Discover beautiful beaches, amazing islands, and rich culture.</p>
 
-        <a class="btn btn-warning" href="/islands">Explore our Islands</a>
+        <a class="btn btn-light " href="/islands">Explore our Islands</a>
     </div>
 </section>
 
@@ -18,9 +18,9 @@
     <div class="row">
         @foreach (var island in _featuredIslands)
         {
-            <div class="col-4">
-                <div class="card h-100">
-                    <img src="@island.Image" style="width: auto; height: 16em" class=" card-top" alt="@island.Name">
+                    <div class="col-4 col-sm-12 col-md-6 gap-4 mb-4">
+                        <div class="card card-light h-100">
+                    <img src="@island.Image" style="width: auto; height: 16em; " class="card-top card-top-light" alt="@island.Name">
                     <div class="card-body">
                         <h4>@island.Name</h4>
                         <p>@island.Description</p>
@@ -35,7 +35,7 @@
 <section class="facts-section text-center">
     <h2>Did you know?</h2>
     <p>@RandomFact</p>
-    <button class="btn btn-primary" @onclick="ShowFact"> Click me! </button>
+    <button class="btn btn-light" @onclick="ShowFact"> Click me! </button>
 </section>
 
 @code
